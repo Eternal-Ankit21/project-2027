@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="2027">
+
+  <title>THE FINAL TRANSMISSION — 2027</title>
+  <meta name="description" content="A message has been waiting for you. An intimate, cinematic New Year 2027 transmission crafted for the people who matter most.">
+
+  <!-- Open Graph / WhatsApp / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="THE FINAL TRANSMISSION — 2027">
+  <meta property="og:description" content="A message has been waiting for you...">
+  <meta property="og:image" content="assets/og-preview.svg">
+  <meta property="og:image:alt" content="The Final Transmission 2027 in glowing metallic gold on deep black">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="THE FINAL TRANSMISSION — 2027">
+  <meta name="twitter:description" content="A message has been waiting for you...">
+  <meta name="twitter:image" content="assets/og-preview.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+  <!-- Luxury Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-intro" data-scene="1" data-reduced-motion="false">
+
+  <!-- Atmospheric Background & Effects Layers -->
+  <canvas id="bg-canvas" class="fx-layer" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" class="fx-layer" aria-hidden="true"></canvas>
+
+  <div class="ambient-vignette" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="letterbox letterbox--top" aria-hidden="true"></div>
+  <div class="letterbox letterbox--bottom" aria-hidden="true"></div>
+  <div id="flash-layer" class="flash-layer" aria-hidden="true"></div>
+  <div id="glitch-overlay" class="glitch-overlay" aria-hidden="true"></div>
+
+  <!-- Minimal Corner Frame Accents -->
+  <div class="frame-corners" aria-hidden="true">
+    <span class="corner corner--tl"></span>
+    <span class="corner corner--tr"></span>
+    <span class="corner corner--bl"></span>
+    <span class="corner corner--br"></span>
+  </div>
+
+  <!-- Minimal Floating Controls: Audio & Fullscreen Only (No Navigation Bar) -->
+  <div class="hud" aria-label="Experience controls">
+    <button
+      id="btn-audio"
+      class="hud-btn"
+      type="button"
+      aria-label="Toggle sound"
+      aria-pressed="false"
+      title="Sound On / Off"
+    >
+      <span class="hud-btn__icon sound-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+    </button>
+
+    <button
+      id="btn-fullscreen"
+      class="hud-btn hud-btn--hidden"
+      type="button"
+      aria-label="Toggle fullscreen"
+      aria-pressed="false"
+      title="Fullscreen"
+    >
+      <svg class="hud-btn__icon icon-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+      </svg>
+      <svg class="hud-btn__icon icon-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Full-Viewport Cinematic Stage -->
+  <main id="stage" class="stage" role="main">
+
+    <!-- ============================================================
+         SCENE 1: UNKNOWN TRANSMISSION
+         ============================================================ -->
+    <section
+      id="scene-1"
+      class="scene scene--transmission is-active"
+      aria-label="Scene 1: Unknown Transmission"
+    >
+      <div class="scene-inner parallax-target">
+
+        <!-- Futuristic Orbital Signal Reticle -->
+        <div class="reticle reveal-item" data-intro="1" aria-hidden="true">
+          <span class="reticle__ring reticle__ring--outer"></span>
+          <span class="reticle__ring reticle__ring--mid"></span>
+          <span class="reticle__ring reticle__ring--pulse"></span>
+          <span class="reticle__core"></span>
+        </div>
+
+        <!-- Telemetry Header -->
+        <div class="transmission-head reveal-item" data-intro="2">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p class="glitch-text telemetry-title" data-text="INCOMING TRANSMISSION">
+            INCOMING TRANSMISSION
+          </p>
+        </div>
+
+        <!-- Hairline Golden Divider -->
+        <div class="gold-rule gold-rule--sm reveal-item" data-intro="2" aria-hidden="true"></div>
+
+        <!-- Fictional Metadata Block -->
+        <dl class="telemetry-meta reveal-item" data-intro="3">
+          <div class="telemetry-meta__row">
+            <dt>SOURCE</dt>
+            <dd>UNKNOWN</dd>
+          </div>
+          <div class="telemetry-meta__row">
+            <dt>DESTINATION</dt>
+            <dd>YOUR HEART</dd>
+          </div>
+        </dl>
+
+        <!-- Signal Waveform Visualizer -->
+        <div class="waveform reveal-item" data-intro="3" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Mysterious Hook -->
+        <p class="mystery-prompt reveal-item" data-intro="4">
+          A message has been waiting for you...
+        </p>
+
+        <!-- Primary CTA -->
+        <div class="cta-wrap reveal-item" data-intro="5">
+          <button id="btn-enter" class="btn-luxury" type="button">
+            <span class="btn-luxury__sheen" aria-hidden="true"></span>
+            <span class="btn-luxury__text">ENTER EXPERIENCE</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCENE 2: THE MYSTERY
+         ============================================================ -->
+    <section
+      id="scene-2"
+      class="scene scene--mystery"
+      aria-label="Scene 2: The Mystery"
+      aria-hidden="true"
+    >
+      <div class="scene-inner parallax-target">
+        <div class="chapter-kicker" aria-hidden="true">
+          <span class="gold-tick"></span>
+          <span>BEFORE MIDNIGHT</span>
+          <span class="gold-tick"></span>
+        </div>
+
+        <div class="mystery-stage">
+          <p class="mystery-line" data-mystery="0">Not every year is easy...</p>
+          <p class="mystery-line" data-mystery="1">Some moments change us.</p>
+          <p class="mystery-line" data-mystery="2">Some people make life beautiful.</p>
+          <p class="mystery-line mystery-line--accent" data-mystery="3">And some memories stay forever.</p>
+        </div>
+
+        <div class="mystery-progress" aria-hidden="true">
+          <span class="mystery-bar" id="mystery-bar"></span>
+        </div>
+
+        <p class="tap-hint" id="mystery-hint" aria-hidden="true">TAP TO CONTINUE</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCENE 3: THE COUNTDOWN AND REVEAL
+         ============================================================ -->
+    <section
+      id="scene-3"
+      class="scene scene--reveal"
+      aria-label="Scene 3: Countdown and 2027 Reveal"
+      aria-hidden="true"
+    >
+      <div class="scene-inner parallax-target">
+
+        <!-- Countdown Phase -->
+        <div id="countdown-wrap" class="countdown-wrap" aria-live="polite">
+          <div class="countdown-orbit" aria-hidden="true">
+            <svg viewBox="0 0 260 260" class="countdown-svg">
+              <circle cx="130" cy="130" r="118" class="cd-track"/>
+              <circle cx="130" cy="130" r="118" class="cd-ring" id="cd-ring"/>
+            </svg>
+          </div>
+          <span id="countdown-number" class="countdown-number">03</span>
+          <span class="countdown-caption">A NEW CHAPTER BEGINS</span>
+        </div>
+
+        <!-- 2027 Metallic Gold Reveal Phase -->
+        <div id="year-reveal" class="year-reveal" aria-hidden="true">
+          <div class="year-aura" aria-hidden="true"></div>
+          <p class="reveal-overline">HAPPY NEW YEAR</p>
+
+          <div class="year-lockup">
+            <span class="year-echo" aria-hidden="true">2027</span>
+            <h1 class="year-hero glitch-year" data-text="2027">2027</h1>
+          </div>
+
+          <div class="gold-rule gold-rule--md" aria-hidden="true"></div>
+          <p class="reveal-subline">THE FINAL TRANSMISSION</p>
+
+          <button id="btn-to-message" class="btn-ghost reveal-continue" type="button">
+            <span>READ MESSAGE</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCENE 4: THE HEARTFELT MESSAGE
+         ============================================================ -->
+    <section
+      id="scene-4"
+      class="scene scene--message"
+      aria-label="Scene 4: Heartfelt Message"
+      aria-hidden="true"
+    >
+      <div class="message-backdrop" aria-hidden="true"></div>
+
+      <div class="scene-inner scene-inner--message parallax-target">
+        <div class="message-header">
+          <span class="message-emblem" aria-hidden="true">✦</span>
+          <span class="message-label">FOR YOU</span>
+        </div>
+
+        <article class="letter-stage" id="letter-stage" aria-live="polite">
+          <p class="letter-line letter-line--opening" data-letter="0">
+            To someone who made this journey a little more special...
+          </p>
+
+          <p class="letter-line" data-letter="1">
+            Maybe 2026 wasn't perfect.<br>
+            Maybe we laughed, struggled, learned, lost, and grew.
+          </p>
+
+          <p class="letter-line" data-letter="2">
+            But one thing is certain:<br>
+            <em>Some people make ordinary moments unforgettable.</em>
+          </p>
+
+          <p class="letter-line" data-letter="3">
+            As 2027 begins, I wish you more reasons to smile, courage to chase your dreams, peace in difficult moments, and happiness that stays.
+          </p>
+
+          <p class="letter-line" data-letter="4">
+            May this year bring you everything your heart has been silently wishing for.
+          </p>
+
+          <p class="letter-line letter-line--tender" data-letter="5">
+            You deserve beautiful things.
+          </p>
+
+          <p class="letter-line letter-line--finale" data-letter="6">
+            HAPPY NEW YEAR 2027.
+          </p>
+        </article>
+
+        <div class="letter-footer">
+          <div class="letter-dots" id="letter-dots" aria-hidden="true">
+            <span data-ldot="0"></span>
+            <span data-ldot="1"></span>
+            <span data-ldot="2"></span>
+            <span data-ldot="3"></span>
+            <span data-ldot="4"></span>
+            <span data-ldot="5"></span>
+            <span data-ldot="6"></span>
+          </div>
+
+          <div class="letter-actions">
+            <button id="btn-letter-pause" class="text-btn" type="button" aria-pressed="false">
+              PAUSE
+            </button>
+            <button id="btn-letter-next" class="btn-ghost btn-ghost--compact" type="button">
+              <span id="letter-next-label">NEXT</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCENE 5: THE FINAL SIGNATURE
+         ============================================================ -->
+    <section
+      id="scene-5"
+      class="scene scene--signature"
+      aria-label="Scene 5: Final Signature"
+      aria-hidden="true"
+    >
+      <div class="scene-inner parallax-target">
+        <div class="signature-aura" aria-hidden="true"></div>
+
+        <div class="signature-star" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <polygon points="32,4 37,27 60,32 37,37 32,60 27,37 4,32 27,27" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <p class="signature-eyebrow">FROM MY HEART TO YOURS</p>
+
+        <h2 class="signature-headline">
+          THIS MESSAGE WAS MADE JUST FOR YOU.
+        </h2>
+
+        <div class="gold-rule gold-rule--md" aria-hidden="true"></div>
+
+        <p class="signature-closing">
+          With love, <span id="sender-name" class="signature-name">ANKIT</span>
+        </p>
+
+        <p class="signature-year" aria-hidden="true">MMXXVII</p>
+
+        <div class="signature-actions">
+          <button id="btn-replay" class="btn-luxury btn-luxury--sm" type="button">
+            <span class="btn-luxury__sheen" aria-hidden="true"></span>
+            <span class="btn-luxury__text">REPLAY EXPERIENCE</span>
+          </button>
+        </div>
+
+        <button id="btn-voice-fallback" class="voice-fallback" type="button" hidden>
+          Tap to hear my wish
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Feedback Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Personal Recorded Voice Wish (plays at Final Signature) -->
+  <audio id="final-wish-audio" src="assets/final-wish.mp3" preload="auto" playsinline></audio>
+
+  <!-- Graceful No-JS Fallback -->
+  <noscript>
+    <div class="noscript-card">
+      <h1>THE FINAL TRANSMISSION — 2027</h1>
+      <p>Please enable JavaScript to experience the full animated New Year 2027 transmission.</p>
+      <p class="noscript-msg">HAPPY NEW YEAR 2027.</p>
+    </div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
